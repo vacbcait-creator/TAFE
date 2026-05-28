@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>New Post — Inkwell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="createBlog.css">
+
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a class="back-btn" href="blog-homepage.html">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </a>
+    <a class="top-bar-logo" href="blog-homepage.html">Ink<span>well</span></a>
+    <div class="top-bar-status">
+      <span class="status-dot"></span>
+      <span id="saveStatus">Draft saved</span>
+    </div>
+  </div>
+
+  <div class="top-bar-right">
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="writeBtn" onclick="setMode('write')">Write</button>
+      <button class="mode-btn" id="previewBtn" onclick="setMode('preview')">Preview</button>
+    </div>
+    <button class="btn" onclick="saveDraft()">Save Draft</button>
+    <button class="btn accent" onclick="publishPost()">Publish →</button>
+  </div>
+</div>
+
+<!-- ── FORMAT TOOLBAR ── -->
+<div class="format-bar">
+  <div class="fmt-group">
+    <select class="fmt-select" onchange="formatBlock(this.value); this.value=''">
+      <option value="" disabled selected>Paragraph</option>
+      <option value="p">Paragraph</option>
+      <option value="h1">Heading 1</option>
+      <option value="h2">Heading 2</option>
+      <option value="h3">Heading 3</option>
+      <option value="blockquote">Quote</option>
+    </select>
+  </div>
+
+  <div class="fmt-group">
+    <button class="fmt-btn" title="Bold" onclick="fmt('bold')"><b>B</b></button>
+    <button class="fmt-btn" title="Italic" onclick="fmt('italic')"><i>I</i></button>
+    <button class="fmt-btn" title="Underline" onclick="fmt('underline')"><u>U</u></button>
+    <button class="fmt-btn" title="Strikethrough" onclick="fmt('strikeThrough')"><s>S</s></button>
+  </div>
+
+  <div class="fmt-group">
+    <button class="fmt-btn" title="Unordered List" onclick="fmt('insertUnorderedList')">
+      <svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button class="fmt-btn" title="Ordered List" onclick="fmt('insertOrderedList')">
+      <svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><text x="2" y="9" font-size="7" fill="currentColor">1.</text><text x="2" y="15" font-size="7" fill="currentColor">2.</text><text x="2" y="21" font-size="7" fill="currentColor">3.</text></svg>
+    </button>
+  </div>
+
+  <div class="fmt-group">
+    <button class="fmt-btn" title="Link" onclick="insertLink()">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </button>
+    <button class="fmt-btn" title="Horizontal Rule" onclick="fmt('insertHorizontalRule')">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" stroke-width="2.5"/></svg>
+    </button>
+    <button class="fmt-btn" title="Code" onclick="insertCode()">
+      <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </button>
+  </div>
+
+  <div class="fmt-group">
+    <button class="fmt-btn" title="Align Left" onclick="fmt('justifyLeft')">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+    </button>
+    <button class="fmt-btn" title="Align Center" onclick="fmt('justifyCenter')">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="fmt-group">
+    <button class="fmt-btn" title="Undo" onclick="document.execCommand('undo')">
+      <svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+    </button>
+    <button class="fmt-btn" title="Redo" onclick="document.execCommand('redo')">
+      <svg viewBox="0 0 24 24"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ── MAIN SHELL ── -->
+<div class="editor-shell">
+
+  <!-- EDITOR -->
+  <div class="editor-main" id="editorMain">
+    <div class="editor-inner">
+
+      <!-- Cover image -->
+      <div class="cover-zone" id="coverZone">
+        <input type="file" accept="image/*" onchange="handleCoverImage(this)"/>
+        <div class="cover-zone-inner" id="coverZoneInner">
+          <div class="cover-icon">🖼</div>
+          <div class="cover-label">Add Cover Image</div>
+          <div class="cover-sublabel">Click or drag · PNG, JPG, WebP · Max 5MB</div>
+        </div>
+        <img id="coverPreview" alt="Cover"/>
+      </div>
+
+      <!-- Title -->
+      <textarea
+        id="postTitle"
+        placeholder="Your post title…"
+        rows="1"
+        oninput="autoResize(this); updateSEO(); triggerAutosave();"
+      ></textarea>
+
+      <!-- Subtitle -->
+      <textarea
+        id="postSubtitle"
+        placeholder="A short subtitle or teaser…"
+        rows="1"
+        oninput="autoResize(this); updateSEO(); triggerAutosave();"
+      ></textarea>
+
+      <!-- Rich editor -->
+      <div
+        id="editor"
+        contenteditable="true"
+        data-placeholder="Start writing your post here… Use the toolbar above to format text, add headings, quotes, and more."
+        oninput="updateWordCount(); updateSEO(); triggerAutosave();"
+      ></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <aside class="settings-panel">
+
+    <!-- Author -->
+    <div class="panel-section">
+      <div class="panel-section-title">Author</div>
+      <div class="author-row">
+        <div class="author-avatar">Y</div>
+        <div class="author-info">
+          <strong>You</strong>
+          <span>Contributing Writer</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post details -->
+    <div class="panel-section">
+      <div class="panel-section-title">Post Details</div>
+
+      <div class="field">
+        <label>Category</label>
+        <select id="category" onchange="updateSEO()">
+          <option value="">Select category…</option>
+          <option>Culture</option>
+          <option>Technology</option>
+          <option>Science</option>
+          <option>Politics</option>
+          <option>Essay</option>
+          <option>Art</option>
+          <option>Travel</option>
+          <option>History</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tags</label>
+        <div class="tags-input-wrap" id="tagsWrap" onclick="document.getElementById('tagInput').focus()">
+          <input type="text" id="tagInput" placeholder="Add tag + Enter"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Publish Date</label>
+        <input type="date" id="publishDate"/>
+      </div>
+
+      <div class="field">
+        <label>Reading Time Override</label>
+        <input type="text" id="readTime" placeholder="Auto-calculated…" readonly/>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="panel-section">
+      <div class="panel-section-title">SEO &amp; Preview</div>
+
+      <div class="field">
+        <label>Meta Description</label>
+        <textarea id="metaDesc" placeholder="Describe this post in 1–2 sentences…" oninput="updateSEO()"></textarea>
+      </div>
+
+      <div class="field">
+        <label>URL Slug</label>
+        <input type="text" id="slug" placeholder="your-post-title"/>
+      </div>
+
+      <div class="seo-score-bar">
+        <span class="seo-score-label">SEO Score</span>
+        <div class="seo-track"><div class="seo-fill" id="seoFill"></div></div>
+        <span class="seo-val" id="seoVal">0%</span>
+      </div>
+
+      <ul class="seo-tips" id="seoTips">
+        <li class="seo-tip" id="tip-title">Add a title</li>
+        <li class="seo-tip" id="tip-meta">Add a meta description</li>
+        <li class="seo-tip" id="tip-category">Choose a category</li>
+        <li class="seo-tip" id="tip-content">Write at least 300 words</li>
+        <li class="seo-tip" id="tip-cover">Add a cover image</li>
+      </ul>
+    </div>
+
+    <!-- Visibility -->
+    <div class="panel-section">
+      <div class="panel-section-title">Visibility &amp; Options</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Public</div>
+          <div class="toggle-sub">Visible to all readers</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked/>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Comments</div>
+          <div class="toggle-sub">Allow reader comments</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked/>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Newsletter</div>
+          <div class="toggle-sub">Send to subscribers</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox"/>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Featured Post</div>
+          <div class="toggle-sub">Pin to homepage</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox"/>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Publish -->
+    <div class="publish-area">
+      <button class="publish-btn" onclick="publishPost()">Publish Post →</button>
+      <button class="draft-btn" onclick="saveDraft()">Save as Draft</button>
+    </div>
+
+  </aside>
+</div>
+
+<!-- word count bar -->
+<div class="word-bar" id="wordBar">
+  <span><strong id="wordCount">0</strong> words</span>
+  <span><strong id="charCount">0</strong> characters</span>
+  <span>Est. read: <strong id="readTimeCalc">0 min</strong></span>
+</div>
+
+<!-- PREVIEW OVERLAY -->
+<div class="preview-overlay" id="previewOverlay">
+  <button class="preview-close" onclick="setMode('write')">✕ Close Preview</button>
+  <div class="preview-body">
+    <h1 id="previewTitle">Your title will appear here</h1>
+    <div class="preview-subtitle" id="previewSubtitle">Your subtitle will appear here…</div>
+    <div class="preview-content" id="previewContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Auto-resize textareas
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  // ── Format commands
+  function fmt(cmd) {
+    document.getElementById('editor').focus();
+    document.execCommand(cmd, false, null);
+  }
+
+  function formatBlock(tag) {
+    if (!tag) return;
+    document.getElementById('editor').focus();
+    document.execCommand('formatBlock', false, tag);
+  }
+
+  function insertLink() {
+    const url = prompt('Enter URL:');
+    if (url) { document.getElementById('editor').focus(); document.execCommand('createLink', false, url); }
+  }
+
+  function insertCode() {
+    document.getElementById('editor').focus();
+    document.execCommand('insertHTML', false, '<code>&nbsp;</code>');
+  }
+
+  // ── Word / char count
+  function updateWordCount() {
+    const text = document.getElementById('editor').innerText || '';
+    const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+    const chars = text.length;
+    const mins = Math.max(1, Math.round(words / 200));
+    document.getElementById('wordCount').textContent = words;
+    document.getElementById('charCount').textContent = chars;
+    document.getElementById('readTimeCalc').textContent = mins + ' min';
+    document.getElementById('readTime').value = mins + ' min read';
+    return words;
+  }
+
+  // ── Cover image
+  function handleCoverImage(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('coverPreview');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.getElementById('coverZoneInner').style.display = 'none';
+      document.getElementById('coverZone').classList.add('has-image');
+      updateSEO();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  // ── SEO score
+  function updateSEO() {
+    let score = 0;
+    const tips = { title: false, meta: false, category: false, content: false, cover: false };
+
+    const title = document.getElementById('postTitle').value.trim();
+    if (title.length > 5) { score += 20; tips.title = true; }
+
+    const meta = document.getElementById('metaDesc').value.trim();
+    if (meta.length > 30) { score += 20; tips.meta = true; }
+
+    const cat = document.getElementById('category').value;
+    if (cat) { score += 20; tips.category = true; }
+
+    const words = updateWordCount();
+    if (words >= 300) { score += 20; tips.content = true; }
+
+    const hasCover = document.getElementById('coverPreview').style.display === 'block';
+    if (hasCover) { score += 20; tips.cover = true; }
+
+    document.getElementById('seoFill').style.width = score + '%';
+    document.getElementById('seoVal').textContent = score + '%';
+
+    const msgs = {
+      title: ['Add a title (5+ characters)', 'Title looks great ✓'],
+      meta: ['Add a meta description (30+ chars)', 'Meta description added ✓'],
+      category: ['Choose a category', 'Category selected ✓'],
+      content: ['Write at least 300 words', 'Content length is good ✓'],
+      cover: ['Add a cover image', 'Cover image uploaded ✓'],
+    };
+
+    Object.entries(tips).forEach(([key, ok]) => {
+      const el = document.getElementById('tip-' + key);
+      el.textContent = msgs[key][ok ? 1 : 0];
+      el.className = 'seo-tip' + (ok ? ' ok' : '');
+    });
+
+    // auto-generate slug from title
+    const slug = title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').slice(0, 60);
+    const slugEl = document.getElementById('slug');
+    if (!slugEl.dataset.edited) slugEl.value = slug;
+  }
+
+  document.getElementById('slug').addEventListener('input', function() { this.dataset.edited = '1'; });
+
+  // ── Tags
+  document.getElementById('tagInput').addEventListener('keydown', function(e) {
+    if ((e.key === 'Enter' || e.key === ',') && this.value.trim()) {
+      e.preventDefault();
+      addTag(this.value.trim().replace(',', ''));
+      this.value = '';
+    }
+    if (e.key === 'Backspace' && !this.value) removeLastTag();
+  });
+
+  function addTag(text) {
+    const wrap = document.getElementById('tagsWrap');
+    const chip = document.createElement('div');
+    chip.className = 'tag-chip';
+    chip.innerHTML = `${text}<button onclick="this.parentElement.remove()" title="Remove">×</button>`;
+    wrap.insertBefore(chip, document.getElementById('tagInput'));
+  }
+
+  function removeLastTag() {
+    const chips = document.querySelectorAll('.tag-chip');
+    if (chips.length) chips[chips.length - 1].remove();
+  }
+
+  // ── Autosave
+  let autosaveTimer;
+  function triggerAutosave() {
+    clearTimeout(autosaveTimer);
+    document.getElementById('saveStatus').textContent = 'Saving…';
+    autosaveTimer = setTimeout(() => {
+      document.getElementById('saveStatus').textContent = 'Draft saved';
+    }, 1400);
+  }
+
+  // ── Save draft
+  function saveDraft() {
+    document.getElementById('saveStatus').textContent = 'Draft saved';
+    showToast('Draft saved successfully');
+  }
+
+  // ── Publish
+  function publishPost() {
+    const title = document.getElementById('postTitle').value.trim();
+    if (!title) { showToast('Please add a title before publishing'); return; }
+    showToast('Post published! 🎉');
+  }
+
+  // ── Preview mode
+  function setMode(mode) {
+    const writeBtn = document.getElementById('writeBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const overlay = document.getElementById('previewOverlay');
+
+    if (mode === 'preview') {
+      document.getElementById('previewTitle').textContent =
+        document.getElementById('postTitle').value || 'Your title will appear here';
+      document.getElementById('previewSubtitle').textContent =
+        document.getElementById('postSubtitle').value || 'Your subtitle will appear here…';
+      document.getElementById('previewContent').innerHTML =
+        document.getElementById('editor').innerHTML || '<p style="color:var(--border)">Start writing to see a preview…</p>';
+      overlay.classList.add('active');
+      writeBtn.classList.remove('active');
+      previewBtn.classList.add('active');
+    } else {
+      overlay.classList.remove('active');
+      writeBtn.classList.add('active');
+      previewBtn.classList.remove('active');
+    }
+  }
+
+  // ── Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ── Set today's date default
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('publishDate').value = today;
+
+  // ── Init
+  updateWordCount();
+  updateSEO();
+
+  // focus editor on load
+  setTimeout(() => document.getElementById('postTitle').focus(), 300);
+</script>
+</body>
+</html>

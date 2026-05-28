@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Stories — Inkwell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="allBLog.css">
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="blog-homepage.html">Ink<span>well</span></a>
+  <ul class="nav-links">
+    <li><a href="blog-homepage.html">Home</a></li>
+    <li><a href="all-blogs.html" class="active">Stories</a></li>
+    <li><a href="#">Topics</a></li>
+    <li><a href="#">Authors</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a class="nav-cta" href="blog-create.html">Write a Post +</a>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-top">
+    <div>
+      <p class="page-eyebrow">Inkwell Archive</p>
+      <h1 class="page-title">All <em>Stories</em></h1>
+    </div>
+    <div class="page-count">
+      <strong id="totalCount">24</strong>
+      posts published
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <input type="text" id="searchInput" placeholder="Search stories, authors, topics…" oninput="handleSearch()"/>
+      <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+    </div>
+
+    <!-- Categories -->
+    <div class="cat-pills">
+      <button class="cat-pill active" data-cat="all" onclick="setCategory(this)">All</button>
+      <button class="cat-pill" data-cat="Culture" onclick="setCategory(this)">Culture</button>
+      <button class="cat-pill" data-cat="Technology" onclick="setCategory(this)">Technology</button>
+      <button class="cat-pill" data-cat="Science" onclick="setCategory(this)">Science</button>
+      <button class="cat-pill" data-cat="Politics" onclick="setCategory(this)">Politics</button>
+      <button class="cat-pill" data-cat="Essay" onclick="setCategory(this)">Essay</button>
+      <button class="cat-pill" data-cat="Art" onclick="setCategory(this)">Art</button>
+      <button class="cat-pill" data-cat="Travel" onclick="setCategory(this)">Travel</button>
+      <button class="cat-pill" data-cat="History" onclick="setCategory(this)">History</button>
+    </div>
+
+    <!-- Sort -->
+    <div class="sort-wrap">
+      <span class="sort-label">Sort:</span>
+      <select id="sortSelect" onchange="renderBlogs()">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="popular">Most Read</option>
+        <option value="longest">Longest</option>
+        <option value="shortest">Shortest</option>
+      </select>
+    </div>
+
+    <!-- View toggle -->
+    <div class="view-toggle">
+      <button class="view-btn active" id="gridViewBtn" title="Grid view" onclick="setView('grid')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </button>
+      <button class="view-btn" id="listViewBtn" title="List view" onclick="setView('list')">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVE FILTERS -->
+<div class="active-filters" id="activeFilters">
+  <span class="filter-label">Filters:</span>
+  <div id="filterChips"></div>
+  <button class="clear-all" onclick="clearAll()">Clear all</button>
+</div>
+
+<!-- RESULTS BAR -->
+<div class="results-bar">
+  <div class="results-text">Showing <strong id="showingCount">24</strong> stories</div>
+  <a class="write-btn" href="blog-create.html">+ Write a Post</a>
+</div>
+
+<!-- FEATURED ROW (shown when no filter active) -->
+<div class="featured-row" id="featuredRow">
+  <div class="featured-main" onclick="location.href='blog-post.html'">
+    <div class="card-thumb">
+      <div class="thumb-bg g1">Aa</div>
+      <span class="featured-badge">Cover Story</span>
+    </div>
+    <div class="card-body">
+      <span class="card-tag tag-cover">Cover Story</span>
+      <h2 class="card-title">The Slow Death of Silence: How Noise Became the New Normal</h2>
+      <p class="card-excerpt">We live in an age saturated by sound. From open-plan offices to algorithmic playlists, quiet has become a luxury — and its absence is quietly reshaping the way we think, feel, and relate to one another.</p>
+      <div class="card-meta">
+        <span class="author">Marcus Adeyemi</span>
+        <span class="dot">·</span>
+        <span>May 22, 2026</span>
+        <span class="dot">·</span>
+        <span>12 min read</span>
+        <span class="read-arrow">Read</span>
+      </div>
+    </div>
+  </div>
+  <div class="featured-side">
+    <div class="featured-side-card" onclick="location.href='blog-post.html'">
+      <span class="card-tag tag-science">Science</span>
+      <div class="card-title">What Fungi Know That We Don't</div>
+      <div class="card-meta">
+        <span class="author">Yuki Tanaka</span>
+        <span class="dot">·</span>
+        <span>8 min</span>
+        <span class="read-arrow">Read</span>
+      </div>
+    </div>
+    <div class="featured-side-card" onclick="location.href='blog-post.html'">
+      <span class="card-tag tag-essay">Essay</span>
+      <div class="card-title">On Learning to Live Without a Plan</div>
+      <div class="card-meta">
+        <span class="author">Priya Mehta</span>
+        <span class="dot">·</span>
+        <span>6 min</span>
+        <span class="read-arrow">Read</span>
+      </div>
+    </div>
+    <div class="featured-side-card" onclick="location.href='blog-post.html'">
+      <span class="card-tag tag-politics">Politics</span>
+      <div class="card-title">The Cities That Chose Their Own Rules</div>
+      <div class="card-meta">
+        <span class="author">Rafael Dos Santos</span>
+        <span class="dot">·</span>
+        <span>10 min</span>
+        <span class="read-arrow">Read</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN BLOGS GRID -->
+<div id="blogsGrid" class="grid-view"></div>
+
+<!-- EMPTY STATE -->
+<div class="empty-state" id="emptyState">
+  <div class="empty-icon">🔍</div>
+  <div class="empty-title">No stories found</div>
+  <div class="empty-sub">Try adjusting your search or filter to find what you're looking for.</div>
+  <button class="empty-btn" onclick="clearAll()">Clear Filters</button>
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination" id="pagination"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h3>Ink<span>well</span></h3>
+    <p>A publication for the independently curious. Long-form writing on culture, science, technology, and the human condition.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Read</h4>
+    <ul>
+      <li><a href="all-blogs.html">All Stories</a></li>
+      <li><a href="#">Editor's Picks</a></li>
+      <li><a href="#">Topics</a></li>
+      <li><a href="#">Authors</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="blog-create.html">Write for Us</a></li>
+      <li><a href="#">Advertise</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Legal</h4>
+    <ul>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Cookie Settings</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Inkwell Publishing. All rights reserved.</p>
+  <p>Made with ✦ and strong coffee.</p>
+</div>
+
+<script>
+  // ── BLOG DATA ──
+  const BLOGS = [
+    { id:1,  title:"When Algorithms Dream of Empathy", excerpt:"The race to build emotionally intelligent AI is raising uncomfortable questions about what care actually means — and who gets to define it.", author:"Lena Fischer", date:"2026-05-25", dateLabel:"May 25, 2026", category:"Technology", readTime:9,  views:3100, gradient:"g3", letter:"Aa" },
+    { id:2,  title:"The Last Libraries of the Physical World", excerpt:"In an age of instant retrieval, what does it mean to wander among shelves and stumble upon the unexpected? A love letter to serendipity.", author:"James Okafor", date:"2026-05-20", dateLabel:"May 20, 2026", category:"Culture", readTime:7,  views:2600, gradient:"g4", letter:"Bb" },
+    { id:3,  title:"Borderlands: Notes from the Edges of Maps", excerpt:"What happens to identity when you live in a place that belongs to no one — and everyone — at once? A journey through the world's in-between spaces.", author:"Amara Diallo", date:"2026-05-18", dateLabel:"May 18, 2026", category:"Travel", readTime:11, views:1900, gradient:"g5", letter:"Cc" },
+    { id:4,  title:"The Case for Boredom", excerpt:"We have declared war on idleness. But boredom, properly understood, may be one of the last refuges of genuine creativity.", author:"Chiara Russo", date:"2026-05-15", dateLabel:"May 15, 2026", category:"Essay", readTime:5,  views:4200, gradient:"g6", letter:"Dd" },
+    { id:5,  title:"How Ancient Rome Managed Its Water", excerpt:"Two thousand years before modern plumbing, Roman engineers solved problems we are still grappling with today. What can we learn from them?", author:"Thomas Heine", date:"2026-05-12", dateLabel:"May 12, 2026", category:"History", readTime:8,  views:1500, gradient:"g7", letter:"Ee" },
+    { id:6,  title:"The Artists Who Work in Darkness", excerpt:"A new generation of artists has rejected galleries and screens for caves, underground spaces, and light-deprived installations. Why?", author:"Noa Ben-David", date:"2026-05-10", dateLabel:"May 10, 2026", category:"Art", readTime:6,  views:2100, gradient:"g8", letter:"Ff" },
+    { id:7,  title:"Climate Policy's Reckoning Moment", excerpt:"After three decades of incremental agreements, 2026 may be the year the world either commits or concedes. A look at what's at stake.", author:"Kiri Waititi", date:"2026-05-08", dateLabel:"May 8, 2026", category:"Politics", readTime:13, views:5800, gradient:"g9", letter:"Gg" },
+    { id:8,  title:"The Neuroscience of Awe", excerpt:"What happens inside your brain when you stand at the edge of the Grand Canyon, or hear a symphony that reduces you to tears? Scientists are finally finding out.", author:"Yuki Tanaka", date:"2026-05-05", dateLabel:"May 5, 2026", category:"Science", readTime:10, views:3400, gradient:"g1", letter:"Hh" },
+    { id:9,  title:"Tokyo at 4 AM: A City Asleep", excerpt:"The world's largest metropolis has a secret hour. An intimate portrait of the people, sounds, and rituals that inhabit the city's quietest moments.", author:"Amara Diallo", date:"2026-05-02", dateLabel:"May 2, 2026", category:"Travel", readTime:7,  views:2900, gradient:"g2", letter:"Ii" },
+    { id:10, title:"The Writer Who Refused the Internet", excerpt:"A profile of the novelist who hasn't owned a smartphone in twelve years — and whose work has never been more relevant.", author:"Marcus Adeyemi", date:"2026-04-28", dateLabel:"Apr 28, 2026", category:"Culture", readTime:9,  views:6100, gradient:"g3", letter:"Jj" },
+    { id:11, title:"Cryptography's Quiet Revolution", excerpt:"Post-quantum encryption is being quietly deployed across the internet. Most people have no idea it's happening — or why it matters enormously.", author:"Lena Fischer", date:"2026-04-25", dateLabel:"Apr 25, 2026", category:"Technology", readTime:11, views:2200, gradient:"g4", letter:"Kk" },
+    { id:12, title:"My Year Without Shopping", excerpt:"I spent 365 days buying nothing new. What I learned about desire, identity, and the surprisingly liberating tyranny of enough.", author:"Priya Mehta", date:"2026-04-22", dateLabel:"Apr 22, 2026", category:"Essay", readTime:8,  views:7300, gradient:"g5", letter:"Ll" },
+    { id:13, title:"The Return of the Long Lunch", excerpt:"Across Europe and beyond, workers are reclaiming the midday meal as a political act. Is the lunch break making a comeback?", author:"Chiara Russo", date:"2026-04-18", dateLabel:"Apr 18, 2026", category:"Culture", readTime:5,  views:4500, gradient:"g6", letter:"Mm" },
+    { id:14, title:"What the Megafire Taught Us", excerpt:"After three consecutive record-breaking wildfire seasons, forest ecologists are upending a century of conventional wisdom.", author:"Kiri Waititi", date:"2026-04-15", dateLabel:"Apr 15, 2026", category:"Science", readTime:12, views:3800, gradient:"g7", letter:"Nn" },
+    { id:15, title:"The Architecture of Grief", excerpt:"How different cultures design spaces for mourning — and what the built environment can teach us about loss, memory, and recovery.", author:"Noa Ben-David", date:"2026-04-12", dateLabel:"Apr 12, 2026", category:"Art", readTime:9,  views:1800, gradient:"g8", letter:"Oo" },
+    { id:16, title:"Inside the Longevity Election", excerpt:"Aging is becoming a campaign issue for the first time. What happens when voters live long enough to see the consequences of policy?", author:"Rafael Dos Santos", date:"2026-04-08", dateLabel:"Apr 8, 2026", category:"Politics", readTime:10, views:4100, gradient:"g9", letter:"Pp" },
+    { id:17, title:"The Memory Keepers of Timbuktu", excerpt:"A small team of scholars is racing to digitize hundreds of thousands of medieval manuscripts before the climate claims them forever.", author:"Thomas Heine", date:"2026-04-05", dateLabel:"Apr 5, 2026", category:"History", readTime:8,  views:2400, gradient:"g1", letter:"Qq" },
+    { id:18, title:"The Road to Patagonia", excerpt:"Three weeks, two buses, one broken-down truck, and the most spectacular landscape on earth. A slow travel dispatch from the end of the world.", author:"Amara Diallo", date:"2026-04-02", dateLabel:"Apr 2, 2026", category:"Travel", readTime:14, views:3600, gradient:"g2", letter:"Rr" },
+    { id:19, title:"AI Won't Replace Doctors. Here's What It Will Do.", excerpt:"The healthcare industry is being reshaped not by replacement, but by augmentation — and the implications are more nuanced than the headlines suggest.", author:"Yuki Tanaka", date:"2026-03-28", dateLabel:"Mar 28, 2026", category:"Technology", readTime:11, views:8900, gradient:"g3", letter:"Ss" },
+    { id:20, title:"On Solitude and the City", excerpt:"Can you be alone in a crowd? A philosopher's guide to finding genuine solitude in the world's most densely populated spaces.", author:"Priya Mehta", date:"2026-03-25", dateLabel:"Mar 25, 2026", category:"Essay", readTime:6,  views:5200, gradient:"g4", letter:"Tt" },
+    { id:21, title:"The Baroque's Return to Fashion", excerpt:"Maximalism is back — in interiors, clothing, and the arts. Is this a reaction to digital minimalism, or something deeper?", author:"Chiara Russo", date:"2026-03-20", dateLabel:"Mar 20, 2026", category:"Art", readTime:7,  views:3100, gradient:"g5", letter:"Uu" },
+    { id:22, title:"Decoding the Rosetta Stone, Again", excerpt:"A new AI analysis of the ancient tablet has revealed linguistic patterns invisible to human scholars for two centuries. What does this change?", author:"Thomas Heine", date:"2026-03-15", dateLabel:"Mar 15, 2026", category:"History", readTime:9,  views:4700, gradient:"g6", letter:"Vv" },
+    { id:23, title:"The Ballot Box vs. the Algorithm", excerpt:"As predictive voting models grow more accurate, democratic theory is struggling to keep up. A report from the front lines of electoral data science.", author:"Rafael Dos Santos", date:"2026-03-10", dateLabel:"Mar 10, 2026", category:"Politics", readTime:11, views:6600, gradient:"g7", letter:"Ww" },
+    { id:24, title:"One Ocean, Infinite Silence", excerpt:"The deep ocean is the least-explored frontier on earth. For the researchers who descend into the dark, every dive is a first draft of discovery.", author:"Kiri Waititi", date:"2026-03-05", dateLabel:"Mar 5, 2026", category:"Science", readTime:13, views:2700, gradient:"g8", letter:"Xx" },
+  ];
+
+  // ── STATE ──
+  let currentCategory = 'all';
+  let currentSearch   = '';
+  let currentSort     = 'newest';
+  let currentView     = 'grid';
+  let currentPage     = 1;
+  const PER_PAGE      = 9;
+
+  // ── TAG CLASS MAP ──
+  const tagClass = {
+    Culture:'tag-culture', Technology:'tag-tech', Science:'tag-science',
+    Politics:'tag-politics', Essay:'tag-essay', Art:'tag-art',
+    Travel:'tag-travel', History:'tag-history'
+  };
+
+  // ── FILTER & SORT ──
+  function getFiltered() {
+    let list = [...BLOGS];
+    if (currentCategory !== 'all') list = list.filter(b => b.category === currentCategory);
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      list = list.filter(b =>
+        b.title.toLowerCase().includes(q) ||
+        b.excerpt.toLowerCase().includes(q) ||
+        b.author.toLowerCase().includes(q) ||
+        b.category.toLowerCase().includes(q)
+      );
+    }
+    switch(currentSort) {
+      case 'newest':   list.sort((a,b) => b.date.localeCompare(a.date)); break;
+      case 'oldest':   list.sort((a,b) => a.date.localeCompare(b.date)); break;
+      case 'popular':  list.sort((a,b) => b.views - a.views); break;
+      case 'longest':  list.sort((a,b) => b.readTime - a.readTime); break;
+      case 'shortest': list.sort((a,b) => a.readTime - b.readTime); break;
+    }
+    return list;
+  }
+
+  // ── RENDER ──
+  function renderBlogs() {
+    currentSort = document.getElementById('sortSelect').value;
+    const filtered = getFiltered();
+    const total    = filtered.length;
+    const pages    = Math.ceil(total / PER_PAGE);
+    if (currentPage > pages) currentPage = 1;
+
+    const start = (currentPage - 1) * PER_PAGE;
+    const slice = filtered.slice(start, start + PER_PAGE);
+
+    document.getElementById('showingCount').textContent = total;
+    document.getElementById('totalCount').textContent   = BLOGS.length;
+
+    // Show/hide featured row
+    const hasFilter = currentCategory !== 'all' || currentSearch !== '';
+    document.getElementById('featuredRow').style.display = hasFilter ? 'none' : 'grid';
+
+    // Active filters
+    updateActiveFilters();
+
+    const grid = document.getElementById('blogsGrid');
+    const empty = document.getElementById('emptyState');
+
+    if (slice.length === 0) {
+      grid.innerHTML = '';
+      empty.classList.add('visible');
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+    empty.classList.remove('visible');
+
+    // Fade
+    grid.classList.add('fading');
+    setTimeout(() => {
+      grid.className = currentView === 'grid' ? 'grid-view' : 'list-view';
+      grid.innerHTML = slice.map((b, i) => renderCard(b, i)).join('');
+      renderPagination(pages);
+      grid.classList.remove('fading');
+    }, 220);
+  }
+
+  function renderCard(b, i) {
+    const delay = (i % PER_PAGE) * 0.05;
+    return `
+      <div class="blog-card" style="animation-delay:${delay}s" onclick="location.href='blog-post.html'">
+        <div class="card-thumb">
+          <div class="thumb-bg ${b.gradient}">${b.letter}</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag ${tagClass[b.category] || 'tag-culture'}">${b.category}</span>
+          <div class="card-title">${b.title}</div>
+          <p class="card-excerpt">${b.excerpt}</p>
+          <div class="card-meta">
+            <span class="author">${b.author}</span>
+            <span class="dot">·</span>
+            <span>${b.dateLabel}</span>
+            <span class="dot">·</span>
+            <span>${b.readTime} min read</span>
+            <span class="dot">·</span>
+            <span>${(b.views/1000).toFixed(1)}k views</span>
+            <span class="read-arrow">Read</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ── PAGINATION ──
+  function renderPagination(pages) {
+    const pg = document.getElementById('pagination');
+    if (pages <= 1) { pg.innerHTML = ''; return; }
+
+    let html = `<button class="page-btn arrow" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+    for (let i = 1; i <= pages; i++) {
+      if (i === 1 || i === pages || Math.abs(i - currentPage) <= 1) {
+        html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+      } else if (Math.abs(i - currentPage) === 2) {
+        html += `<span class="page-ellipsis">…</span>`;
+      }
+    }
+    html += `<button class="page-btn arrow" onclick="goPage(${currentPage+1})" ${currentPage===pages?'disabled':''}>›</button>`;
+    pg.innerHTML = html;
+  }
+
+  function goPage(p) {
+    currentPage = p;
+    renderBlogs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── SEARCH ──
+  function handleSearch() {
+    currentSearch = document.getElementById('searchInput').value.trim();
+    const clear = document.getElementById('searchClear');
+    clear.classList.toggle('visible', currentSearch.length > 0);
+    currentPage = 1;
+    renderBlogs();
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    currentSearch = '';
+    document.getElementById('searchClear').classList.remove('visible');
+    currentPage = 1;
+    renderBlogs();
+  }
+
+  // ── CATEGORY ──
+  function setCategory(btn) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.dataset.cat;
+    currentPage = 1;
+    renderBlogs();
+  }
+
+  // ── VIEW ──
+  function setView(v) {
+    currentView = v;
+    document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+    document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+    renderBlogs();
+  }
+
+  // ── ACTIVE FILTERS ──
+  function updateActiveFilters() {
+    const bar   = document.getElementById('activeFilters');
+    const chips = document.getElementById('filterChips');
+    const hasFilter = currentCategory !== 'all' || currentSearch !== '';
+    bar.classList.toggle('visible', hasFilter);
+    let html = '';
+    if (currentCategory !== 'all')
+      html += `<div class="filter-chip">${currentCategory}<button onclick="clearCategory()">×</button></div>`;
+    if (currentSearch)
+      html += `<div class="filter-chip">"${currentSearch}"<button onclick="clearSearch()">×</button></div>`;
+    chips.innerHTML = html;
+  }
+
+  function clearCategory() {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('.cat-pill[data-cat="all"]').classList.add('active');
+    currentCategory = 'all'; currentPage = 1; renderBlogs();
+  }
+
+  function clearAll() {
+    clearSearch();
+    clearCategory();
+  }
+
+  // ── INIT ──
+  renderBlogs();
+</script>
+</body>
+</html>
