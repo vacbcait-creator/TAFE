@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TAFE — A Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="home.css">
+
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<%- include("./components/navbar.ejs") %>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Editor's Pick · May 2026</p>
+    <h1 class="hero-title">Words that <em>matter,</em> ideas that endure.</h1>
+    <p class="hero-desc">TAFE is a home for long-form writing, independent voices, and the kind of curiosity that keeps you up at night.</p>
+    <div class="hero-meta">
+      <div class="hero-avatar">S</div>
+      <div class="hero-meta-text">
+        <strong>Sofia Nkemelu</strong>
+        Editor-in-Chief · 4 min read
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner">
+      <div class="hero-quote-deco">&ldquo;</div>
+      <p class="hero-pull-quote">"The best writing doesn't explain the world — it makes you feel its weight."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Culture & Society</span>
+    <span class="ticker-item">Technology & Ethics</span>
+    <span class="ticker-item">Science & Discovery</span>
+    <span class="ticker-item">Art & Literature</span>
+    <span class="ticker-item">Politics & Power</span>
+    <span class="ticker-item">Personal Essays</span>
+    <span class="ticker-item">Travel & Place</span>
+    <span class="ticker-item">History & Memory</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Culture & Society</span>
+    <span class="ticker-item">Technology & Ethics</span>
+    <span class="ticker-item">Science & Discovery</span>
+    <span class="ticker-item">Art & Literature</span>
+    <span class="ticker-item">Politics & Power</span>
+    <span class="ticker-item">Personal Essays</span>
+    <span class="ticker-item">Travel & Place</span>
+    <span class="ticker-item">History & Memory</span>
+  </div>
+</div>
+
+<!-- ── FEATURED ── -->
+<div class="section-header">
+  <h2 class="section-title">Featured Stories</h2>
+  <a class="section-link" href="#">View all</a>
+</div>
+
+<div class="featured-grid">
+  <!-- Main card -->
+  <article class="card-main">
+    <div class="card-thumb">
+      <div class="thumb-placeholder tp-1">Aa</div>
+    </div>
+    <span class="card-tag accent">Cover Story</span>
+    <h2 class="card-title">The Slow Death of Silence: How Noise Became the New Normal</h2>
+    <p class="card-excerpt">We live in an age saturated by sound. From open-plan offices to algorithmic playlists, quiet has become a luxury — and its absence is quietly reshaping the way we think, feel, and relate.</p>
+    <div class="card-footer">
+      <span>Marcus Adeyemi</span>
+      <span class="dot">·</span>
+      <span>12 min read</span>
+      <span class="dot">·</span>
+      <span>May 22, 2026</span>
+    </div>
+  </article>
+
+  <!-- Side stack -->
+  <div class="card-stack">
+    <article class="card-small">
+      <div class="card-thumb" style="aspect-ratio:3/1">
+        <div class="thumb-placeholder tp-2" style="font-size:2rem">Bb</div>
+      </div>
+      <span class="card-tag green">Science</span>
+      <h3 class="card-title">What Fungi Know That We Don't</h3>
+      <div class="card-footer">
+        <span>Yuki Tanaka</span>
+        <span class="dot">·</span>
+        <span>8 min read</span>
+      </div>
+    </article>
+    <article class="card-small">
+      <div class="card-thumb" style="aspect-ratio:3/1">
+        <div class="thumb-placeholder tp-3" style="font-size:2rem">Cc</div>
+      </div>
+      <span class="card-tag">Essay</span>
+      <h3 class="card-title">On Learning to Live Without a Plan</h3>
+      <div class="card-footer">
+        <span>Priya Mehta</span>
+        <span class="dot">·</span>
+        <span>6 min read</span>
+      </div>
+    </article>
+    <article class="card-small">
+      <span class="card-tag">Politics</span>
+      <h3 class="card-title">The Cities That Chose Their Own Rules</h3>
+      <div class="card-footer">
+        <span>Rafael Dos Santos</span>
+        <span class="dot">·</span>
+        <span>10 min read</span>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- ── TOPICS BAR ── -->
+<div class="topics-bar">
+  <span class="topics-label">Browse:</span>
+  <a class="topic-pill active" href="#">All</a>
+  <a class="topic-pill" href="#">Culture</a>
+  <a class="topic-pill" href="#">Technology</a>
+  <a class="topic-pill" href="#">Science</a>
+  <a class="topic-pill" href="#">Politics</a>
+  <a class="topic-pill" href="#">Essay</a>
+  <a class="topic-pill" href="#">Art</a>
+  <a class="topic-pill" href="#">Travel</a>
+  <a class="topic-pill" href="#">History</a>
+</div>
+
+<!-- ── LATEST POSTS ── -->
+<div class="section-header">
+  <h2 class="section-title">Latest Posts</h2>
+  <a class="section-link" href="#">All posts</a>
+</div>
+
+<div class="posts-grid">
+  <article class="post-card">
+    <span class="post-number">01</span>
+    <span class="card-tag">Technology</span>
+    <h3 class="card-title">When Algorithms Dream of Empathy</h3>
+    <p class="card-excerpt">The race to build emotionally intelligent AI is raising uncomfortable questions about what care actually means.</p>
+    <div class="card-footer">
+      <span>Lena Fischer</span>
+      <span class="dot">·</span>
+      <span>9 min</span>
+    </div>
+    <span class="read-more">Read more</span>
+  </article>
+
+  <article class="post-card">
+    <span class="post-number">02</span>
+    <span class="card-tag accent">Editor's Pick</span>
+    <h3 class="card-title">The Last Libraries of the Physical World</h3>
+    <p class="card-excerpt">In an age of instant retrieval, what does it mean to wander among shelves and stumble upon the unexpected?</p>
+    <div class="card-footer">
+      <span>James Okafor</span>
+      <span class="dot">·</span>
+      <span>7 min</span>
+    </div>
+    <span class="read-more">Read more</span>
+  </article>
+
+  <article class="post-card">
+    <span class="post-number">03</span>
+    <span class="card-tag green">Travel</span>
+    <h3 class="card-title">Borderlands: Notes from the Edges of Maps</h3>
+    <p class="card-excerpt">What happens to identity when you live in a place that belongs to no one — and everyone — at once?</p>
+    <div class="card-footer">
+      <span>Amara Diallo</span>
+      <span class="dot">·</span>
+      <span>11 min</span>
+    </div>
+    <span class="read-more">Read more</span>
+  </article>
+</div>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter">
+  <div class="newsletter-text">
+    <h2>Stay curious.<br><em>Stay reading.</em></h2>
+    <p>Join over 40,000 readers who get the best of TAFE delivered to their inbox every Tuesday morning.</p>
+  </div>
+  <div class="newsletter-form">
+    <label for="email-input">Your email address</label>
+    <input id="email-input" type="email" placeholder="you@example.com" />
+    <button type="button">Subscribe Free →</button>
+    <p style="font-size:.7rem;color:rgba(255,255,255,.3);line-height:1.6;">No spam, ever. Unsubscribe anytime.<br>We respect your privacy.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<%- include("./components/footer.ejs") %>
+
+</body>
+</html>
